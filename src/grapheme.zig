@@ -205,7 +205,7 @@ test "utf8Iterator nextGrapheme/peekGrapheme" {
 // `regional_indicator` when gb2 is a regional indicator) is the highest value,
 // so the precomputed tables can leave it out. `buildGraphemeBreakTable`
 // asserts this at comptime.
-pub const BreakState = packed struct(u3) {
+pub const BreakState = bitpack struct(u3) {
     after_linker: bool = false,
     base: Base = .default,
 
@@ -558,7 +558,7 @@ test "GraphemeBreakTest.txt - computeGraphemeBreak" {
 }
 
 pub fn GraphemeBreakTable(comptime GB: type) type {
-    const Result = packed struct {
+    const Result = bitpack struct {
         result: bool,
         state: BreakState,
     };
