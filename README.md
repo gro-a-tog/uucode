@@ -1,5 +1,13 @@
 # uucode (Micro/µ Unicode)
 
+This is a fork of [uucode](https://github.com/jacobsandlund/uucode) that
+builds with Zig master, where upstream targets Zig 0.17.0. It is upstream
+commit 96e8280 with only the changes that Zig master needs. Zig master spells
+a packed struct `bitpack struct`, so a table with `.packing = .@"packed"` is
+now a `bitpack struct`, though the option keeps its name. It is tested with Zig
+0.18.0-dev.1727+dc7c69682, the minimum version in `build.zig.zon`. Fetch the
+`master-1fb7343` branch: `zig fetch --save git+https://github.com/gro-a-tog/uucode#master-1fb7343`.
+
 A fast and flexible unicode library, fully configurable at build time.
 
 ## Basic usage
